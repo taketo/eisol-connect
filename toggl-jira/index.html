@@ -5,15 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>EISOL Time Sync — User guide</title>
+<meta name="description" content="Log each person&#x27;s time under their own Jira account. Requires the new Toggl with team report exports. Toggl Track is unsupported.">
+<title>Turn Toggl time entries into Jira worklogs | EISOL Time Sync</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header><div class="product">EISOL Time Sync</div><nav><a href="" aria-current="page">Guide</a><a href="pricing/">Pricing</a><a href="privacy/">Privacy</a><a href="dpa/">Data Processing Addendum</a><a href="support/">Support</a></nav></header>
 <main>
-<h1 id="eisol-time-sync-user-guide">EISOL Time Sync — User guide</h1>
-<p>EISOL Time Sync copies time entries from Toggl into Jira worklogs. Each worklog is written in the name of the person who tracked the time, after that person confirms their link once. When an entry changes or is deleted in Toggl, the worklog follows. The app runs entirely on Atlassian Forge.</p>
-<p>See <a href="pricing/">pricing</a>.</p>
+<div class="intro">
+<h1 id="turn-toggl-time-entries-into-jira-worklogs">Turn Toggl time entries into Jira worklogs</h1>
+<p>Log each person's time under their own Jira account. Requires the new Toggl with team report exports. Toggl Track is unsupported.</p>
+<p><strong>Free for Jira sites with up to 10 users.</strong> Larger sites can start a free trial.</p>
+<p><a href="https://marketplace.atlassian.com/apps/4160876293/eisol-time-sync-toggl-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=time_sync&amp;utm_vendorID=32790311">Try EISOL Time Sync on Atlassian Marketplace</a> <a href="pricing/">View pricing</a></p>
+</div>
+<section class="example">
+<h2 id="check-one-worklog">Check one worklog</h2>
+<ol><li>A Jira admin <a href="#1-connect-toggl">connects Toggl</a> and <a href="#2-link-people">links a team member</a>. The member <a href="#3-each-person-confirms">confirms the link</a>. Other eligible entries may sync too.</li><li>Use the key of a test issue in a new Toggl entry, for example <code>DEMO-42 Check login</code>. Stop the timer after one minute.</li><li>After the next five-minute check, open that issue in Jira. Look for one minute under the team member's name. If it is missing, <a href="#9-troubleshooting">check permissions and the entry</a>.</li></ol>
+</section>
 <h2 id="before-you-start">Before you start</h2>
 <ul><li>You need to be a Jira administrator to set the app up.</li><li>The app works with the new Toggl (toggl.com), which Toggl previously called Toggl 2.0 and Toggl Focus. <strong>Toggl Track is not supported yet.</strong></li><li>You need the API key of a Toggl admin of your workspace. The app reads the team's time through Toggl's reports, so the key's user must be able to see the time of the whole team, on a Toggl plan that includes reports.</li><li>Each person whose time is copied needs a Jira account on your site, with permission to log work on the issues their time goes to. Jira's time tracking must be on.</li></ul>
 <h2 id="1-connect-toggl">1. Connect Toggl</h2>
@@ -24,7 +32,7 @@
 <ol><li>On the settings page, under <strong>People</strong>, select <strong>Find people with time in the last 30 days</strong>. The app lists each Toggl person who tracked time in that period, with their Toggl user ID. Each member chooses their own name in Toggl, so two people can have the same name: the list marks them, and the ID tells them apart.</li><li>For each Toggl person, pick their Jira person. The state changes from <strong>Not linked</strong> to <strong>Waiting for the person</strong>. A Jira person can be linked to one Toggl person only.</li><li>Each linked person confirms on their own page (section 3). The state then shows <strong>Confirmed</strong>.</li></ol>
 <p>To link someone else, select <strong>Unlink</strong> and pick again. A new link has to be confirmed again. Worklogs already made in the first person's name stay theirs: the app no longer changes or removes them, and copies the entries again for the new person when they change in Toggl.</p>
 <h2 id="3-each-person-confirms">3. Each person confirms</h2>
-<p>Each person opens <strong>Apps → EISOL Time Sync</strong> in Jira's top menu.</p>
+<p>Each person opens <strong>Apps → EISOL Time Sync</strong> from the Jira sidebar. Sites using the older Jira navigation show <strong>Apps</strong> in the top menu.</p>
 <ul><li>Under <strong>Is this you?</strong>, the page shows the Toggl person an admin linked to them, with their Toggl user ID. <strong>Yes, this is me</strong> starts copying their time. <strong>No, this is not me</strong> removes the link, so an admin can link the right person. If an admin changes the link while the page is open, <strong>Yes, this is me</strong> is refused: select <strong>Refresh</strong> and check the Toggl person again.</li><li>After confirming, the app copies the person's entries since the copy start (from the last 31 days at most), usually within five minutes.</li><li><strong>Stop copying my time</strong> stops copying. Worklogs already in Jira stay, and the app no longer changes or removes them.</li></ul>
 <p>The page also shows the person's recent copies and their <strong>Unassigned time entries</strong> (section 5).</p>
 <h2 id="4-which-issue-an-entry-goes-to">4. Which issue an entry goes to</h2>

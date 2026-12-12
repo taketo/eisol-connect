@@ -19,3 +19,17 @@ th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; ver
 th { background: var(--code); }
 li { margin: 4px 0; }
 footer { margin-top: 48px; padding-top: 16px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+
+.intro { padding: 32px 0 8px; overflow-wrap: anywhere; }
+.intro h1 { margin: 0; max-width: 30ch; font-size: clamp(1.75rem, 5vw, 2.5rem); letter-spacing: -.03em; text-wrap: balance; }
+.intro h1 + p { color: var(--muted); font-size: 1.09rem; max-width: 65ch; }
+.intro p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.intro a:first-child { display: inline-block; padding: 11px 18px; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+.intro a:first-child:hover { text-decoration: underline; }
+.intro a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+.example { background: var(--code); padding: 20px clamp(16px, 4vw, 28px); border-left: 4px solid var(--accent); border-radius: 4px; overflow-wrap: anywhere; }
+.example h2, .example ol { margin: 0; }
+.example ol { padding-left: 1.3em; }
+.example li { padding-left: 4px; margin: 10px 0 0; }
+.example li::marker { color: var(--accent); font-weight: 700; }
+.example code { background: var(--bg); }
