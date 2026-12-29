@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Turn a Jira project or JQL search into a team calendar. Each deadline becomes an all-day event with a link to Jira. You can also let calendar editors update Jira due dates by moving events.">
+<meta name="description" content="Put web and mobile release dates on one Google Calendar. When a team moves a due date in Jira, the linked all-day event moves with it.">
 <title>Sync Jira due dates to Google Calendar | EISOL Calendar Sync</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,22 +14,25 @@
 <main>
 <div class="intro">
 <h1 id="sync-jira-due-dates-to-google-calendar">Sync Jira due dates to Google Calendar</h1>
-<p>Turn a Jira project or JQL search into a team calendar. Each deadline becomes an all-day event with a link to Jira. You can also let calendar editors update Jira due dates by moving events.</p>
+<p>Put web and mobile release dates on one Google Calendar. When a team moves a due date in Jira, the linked all-day event moves with it.</p>
+<p>You need a Jira Cloud admin and a Google account with Calendar. The app can access only calendars it creates. Updating Jira from Google is optional.</p>
 <p><strong>Free for Jira sites with up to 10 users.</strong> Larger sites can start a free trial.</p>
-<p><a href="https://marketplace.atlassian.com/apps/789117885/eisol-calendar-sync-for-jira-and-google-calendar?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=calendar_sync&amp;utm_vendorID=32790311">Try EISOL Calendar Sync on Atlassian Marketplace</a> <a href="pricing/">View pricing</a></p>
+<p><a href="https://marketplace.atlassian.com/apps/789117885/eisol-calendar-sync-for-jira-and-google-calendar?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=calendar_sync&amp;utm_vendorID=32790311">Get Calendar Sync on Atlassian Marketplace</a> <a href="pricing/">View pricing</a></p>
 </div>
 <section class="example">
 <h2 id="try-one-issue-before-sharing">Try one issue before sharing</h2>
-<ol><li>As a Jira admin, <a href="#2-connect-google">connect Google</a> and choose <strong>Add a calendar</strong>.</li><li>Pick a test issue with a due date and no security level. In <strong>Project key or JQL</strong>, enter <code>key = DEMO-42</code> using your issue key. Leave <strong>Change Jira from Google</strong> off.</li><li><a href="#3-add-a-calendar">Create the calendar</a> and select <strong>Go over the issues now</strong>. Look for <code>[DEMO-42]</code> on the due date in the new calendar. Check who can see the issue details before <a href="#4-share-the-calendar-with-your-team">sharing</a>.</li></ol>
+<ol><li><a href="#2-connect-google">Connect Google</a>, select <strong>Add a calendar</strong> and name it <strong>Release dates</strong>. Leave <strong>Change Jira from Google</strong> off.</li><li>Pick a test issue with a due date and no security level. In <strong>Project key or JQL</strong>, enter <code>key = WEB-42</code> with your issue key. Select <strong>Make the calendar</strong>, then <strong>Go over the issues now</strong>.</li><li>Find the issue on <strong>Jira – Release dates</strong> in Google Calendar. Change the due date in Jira and check that the event moves. Anyone you <a href="#4-share-the-calendar-with-your-team">share the calendar with</a> can see its issue details.</li></ol>
+<p>To include releases from two projects, <a href="#3-add-a-calendar">edit the rule</a> and use <code>project in (WEB, MOBILE) AND labels = &quot;release&quot; AND duedate is not EMPTY</code> with your project keys and release label. Check the events before sharing.</p>
+<p><a href="release-calendar/">Share one release calendar across two Jira projects</a></p>
 </section>
 <h2 id="why-the-app-asks-for-access-to-google">Why the app asks for access to Google</h2>
 <p>When you connect a Google account, the app asks Google for three permissions. It uses them only for what this page describes:</p>
 <ul><li><strong>The account's email address and Google account ID</strong> (<code>openid</code> and <code>email</code>). The settings page shows the email address, so that Jira administrators can see which account is connected, and the app keeps this Jira site tied to that account.</li><li><strong>"Make secondary Google calendars, and see, create, change, and delete events on them"</strong> (<code>https://www.googleapis.com/auth/calendar.app.created</code>). The app makes its own calendars, one for each rule, and creates, changes and deletes the events in them. With this permission it cannot see or change your other calendars or their events.</li></ul>
 <p>The app writes Jira issue details to its calendars and, only if you turn this on, writes dates moved in Google back to Jira. It does not sell Google data, use it for advertising, or use it to train AI models. See <a href="#10-data-and-privacy">section 10</a> and the <a href="privacy/">privacy policy</a>.</p>
 <h2 id="before-you-start">Before you start</h2>
-<ul><li>You need to be a Jira administrator to set the app up.</li><li>You need a Google account that has Google Calendar: a personal Google account or a Google Workspace account. Accounts without Google Calendar, such as accounts made only for Google Cloud, cannot be used.</li><li>The app makes its calendars in that account, and only the account's owner can share them. Choose an account that your team will keep using.</li><li>One Google account is connected to one Jira site.</li></ul>
+<ul><li>Use a personal Google account or a Google Workspace account with Google Calendar. Accounts made only for Google Cloud may lack Calendar.</li><li>The app makes its calendars in that account, and only the account's owner can share them. Choose an account that your team will keep using.</li><li>One Google account is connected to one Jira site.</li></ul>
 <h2 id="1-install-the-app">1. Install the app</h2>
-<p>A Jira administrator installs EISOL Calendar Sync from its Atlassian Marketplace listing, or in Jira under <strong>Apps → Explore more apps</strong>. The app's settings page is then under <strong>Settings → Apps → EISOL Calendar Sync</strong>. You can try the app free of charge before you buy.</p>
+<p>Ask your Jira administrator to install EISOL Calendar Sync from the Marketplace link above or find it in Jira under <strong>Apps → Explore more apps</strong>.</p>
 <h2 id="2-connect-google">2. Connect Google</h2>
 <ol><li>In Jira, go to <strong>Settings → Apps → EISOL Calendar Sync</strong>.</li><li>Read <strong>Before you connect</strong>, which says what the app asks Google for and what it does with it, and select <strong>Connect Google</strong>. A Google page opens in a new tab.</li><li>Choose the Google account to connect, check the permissions the app asks for, and allow them. If Google shows a box for each permission, keep the calendar permission ticked: the app cannot work without it.</li><li>The page that opens shows a confirmation code and the Jira site it is for. Return to the app's settings page on that site, enter the code under <strong>Enter the confirmation code</strong> within 10 minutes, and select <strong>Finish connecting</strong>. The settings page then shows <strong>Connected to</strong> and the account's email address.</li></ol>
 <p>Nothing is connected until the code is entered. The code ties the approval in Google to an administrator of this Jira site, so a connection link that was forwarded, or sent to you by someone else, cannot connect an account by itself. If a colleague approves in Google for you, ask them for the code on their page. Enter a code only on the settings page of the site named on that page, and never give a code to someone who asks for it.</p>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Your web and mobile teams track releases in separate Jira projects. Use one JQL filter to put both teams’ deadlines on a shared Google Calendar. When a release moves in Jira, its event moves too.">
+<title>How to show Jira release dates from two projects in Google Calendar | EISOL Calendar Sync</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><div class="product">EISOL Calendar Sync</div><nav><a href="../">Guide</a><a href="../pricing/">Pricing</a><a href="../privacy/">Privacy</a><a href="../dpa/">Data Processing Addendum</a><a href="../support/">Support</a></nav></header>
+<main>
+<div class="intro">
+<h1 id="how-to-show-jira-release-dates-from-two-projects-in-google-calendar">How to show Jira release dates from two projects in Google Calendar</h1>
+<p>Your web and mobile teams track releases in separate Jira projects. Use one JQL filter to put both teams’ deadlines on a shared Google Calendar. When a release moves in Jira, its event moves too.</p>
+<p><strong>Free for Jira sites with up to 10 users.</strong> Larger sites can start a free trial. You need a Jira admin and a Google account with Calendar.</p>
+<p><a href="https://marketplace.atlassian.com/apps/789117885/eisol-calendar-sync-for-jira-and-google-calendar?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=calendar_release_dates&amp;utm_vendorID=32790311">Try EISOL Calendar Sync on Atlassian Marketplace</a> <a href="../pricing/">View pricing</a></p>
+</div>
+<section class="example">
+<h2 id="start-with-a-private-test">Start with a private test</h2>
+<ol><li>Have a Jira admin <a href="../#2-connect-google">connect Google</a>. Choose <strong>Add a calendar</strong> and name it <strong>Release dates</strong>. Leave <strong>Change Jira from Google</strong> off.</li><li>In <strong>Project key or JQL</strong>, enter <code>key = WEB-42</code>. Replace WEB-42 with a test issue that has a due date and no issue security level. Select <strong>Make the calendar</strong>, then <strong>Go over the issues now</strong>.</li><li>Under <strong>My calendars</strong> in Google Calendar, open <strong>Jira – Release dates</strong>. Find the all-day event on the issue’s due date. Check its title, status and Jira link before sharing.</li></ol>
+</section>
+<h2 id="add-the-second-project-with-jql">Add the second project with JQL</h2>
+<p>Suppose each team marks release issues with the label <code>release</code>. Try this search in Jira first. Replace <code>WEB</code> and <code>MOBILE</code> with your project keys and <code>release</code> with your label.</p>
+<p><code>project in (WEB, MOBILE) AND labels = &quot;release&quot; AND duedate is not EMPTY</code></p>
+<p>In the app, choose <strong>Edit</strong> on the same calendar. Replace the one-issue query with the new JQL, select <strong>Save</strong>, then <strong>Go over the issues now</strong>. Each matching issue with a due date becomes an all-day event unless it has an issue security level. The events leave your time free.</p>
+<table><thead><tr><th>Example issue</th><th>Due date</th><th>What appears in Google Calendar</th></tr></thead><tbody><tr><td>WEB-42, labelled release</td><td>18 March</td><td>[WEB-42] Publish the checkout update</td></tr><tr><td>MOBILE-15, labelled release</td><td>20 March</td><td>[MOBILE-15] Release the Android update</td></tr><tr><td>MOBILE-16, labelled release</td><td>No date</td><td>No event until the team adds a due date</td></tr></tbody></table>
+<p>If the mobile team moves MOBILE-15 to 22 March in Jira, look for the same event on 22 March. Jira changes usually arrive within seconds. The initial sync starts within about five minutes unless you start it manually. Large calendars can take several runs.</p>
+<h2 id="share-only-the-release-calendar">Share only the release calendar</h2>
+<p>The app searches with its own Jira permissions. Check the actual events, including their summaries, before you share. Even people who cannot open an issue in Jira can see its details on the calendar. Check that future issues matching the filter are safe to share, too.</p>
+<p>In Google Calendar, the connected account’s owner can <a href="../#4-share-the-calendar-with-your-team">share the calendar</a> with the release team. Choose <strong>See all event details</strong> for readers. Keep the calendar private to the group.</p>
+<p>By default, moving an event in Google leaves Jira unchanged. The app checks Google about every five minutes and puts the Jira date back. Only enable <strong>Change Jira from Google</strong> if every calendar editor may reschedule these issues. An editor can then change Jira dates even without Jira edit permission.</p>
+<h2 id="if-an-event-is-missing">If an event is missing</h2>
+<p>Check that the issue has the label, a due date and no security level. Check that the app can read the project. Then select <strong>Go over the issues now</strong> and review <strong>Progress</strong> and <strong>Recent problems</strong>. <a href="../">Read the setup guide</a> or <a href="../support/">get help</a>.</p>
+</main>
+<footer>
+<p>EISOL LLC (英智ソリューションズ合同会社), 2-5-1 Sekimae, Musashino-shi, Tokyo 180-0014, Japan · <a href="mailto:support@eisol.jp">support@eisol.jp</a></p>
+<p>Google Calendar is a trademark of Google LLC. Jira is a trademark of Atlassian. EISOL Calendar Sync is made by EISOL and is not affiliated with or endorsed by Google.</p>
+</footer>
+</body>
+</html>

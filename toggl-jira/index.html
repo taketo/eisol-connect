@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Log each person&#x27;s time under their own Jira account. Requires the new Toggl with team report exports. Toggl Track is unsupported.">
+<meta name="description" content="Put a Jira issue key in your Toggl timer description. After you stop the timer, Time Sync logs the time on that issue under your name.">
 <title>Turn Toggl time entries into Jira worklogs | EISOL Time Sync</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,16 +14,17 @@
 <main>
 <div class="intro">
 <h1 id="turn-toggl-time-entries-into-jira-worklogs">Turn Toggl time entries into Jira worklogs</h1>
-<p>Log each person's time under their own Jira account. Requires the new Toggl with team report exports. Toggl Track is unsupported.</p>
+<p>Put a Jira issue key in your Toggl timer description. After you stop the timer, Time Sync logs the time on that issue under your name.</p>
+<p><strong>Use the new Toggl with team report exports.</strong> Toggl Track is unsupported. Your Jira Cloud admin needs a Toggl admin's API key and must enable time tracking in Jira.</p>
 <p><strong>Free for Jira sites with up to 10 users.</strong> Larger sites can start a free trial.</p>
-<p><a href="https://marketplace.atlassian.com/apps/4160876293/eisol-time-sync-toggl-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=time_sync&amp;utm_vendorID=32790311">Try EISOL Time Sync on Atlassian Marketplace</a> <a href="pricing/">View pricing</a></p>
+<p><a href="https://marketplace.atlassian.com/apps/4160876293/eisol-time-sync-toggl-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=time_sync&amp;utm_vendorID=32790311">Get Time Sync on Atlassian Marketplace</a> <a href="pricing/">View pricing</a></p>
 </div>
 <section class="example">
 <h2 id="check-one-worklog">Check one worklog</h2>
-<ol><li>A Jira admin <a href="#1-connect-toggl">connects Toggl</a>. The team member starts a Toggl timer with a real test issue key in the description, for example <code>DEMO-42 Check login</code>. Stop the timer after one minute.</li><li>The admin <a href="#2-link-people">finds and links the member</a>. The member <a href="#3-each-person-confirms">confirms the link</a> in Jira. Other eligible entries may sync too. People who can see the worklog can read the description.</li><li>After the next five-minute check, open that issue in Jira. Look for one minute under the team member's name. If it is missing, <a href="#9-troubleshooting">check permissions and the entry</a>.</li></ol>
+<ol><li>Ask your Jira admin to install Time Sync and <a href="#1-connect-toggl">connect Toggl</a>. Start a timer with <code>DEMO-42 Check login</code> in the description, using your own test issue key. Stop the timer after one minute.</li><li>Once the entry appears in the team report, your admin <a href="#2-link-people">links your accounts</a>. <a href="#3-each-person-confirms">Confirm the link</a> in Jira. Other eligible entries may sync too. Worklog readers can see their descriptions.</li><li>After the next five-minute check, open the Jira issue and look for one minute under your name. If it is missing, <a href="#9-troubleshooting">check permissions and the entry</a>.</li></ol>
 </section>
 <h2 id="before-you-start">Before you start</h2>
-<ul><li>You need to be a Jira administrator to set the app up.</li><li>The app works with the new Toggl (toggl.com), which Toggl previously called Toggl 2.0 and Toggl Focus. <strong>Toggl Track is not supported yet.</strong></li><li>You need the API key of a Toggl admin of your workspace. The app reads the team's time through Toggl's reports, so the key's user must be able to see the time of the whole team, on a Toggl plan that includes reports.</li><li>Each person whose time is copied needs a Jira account on your site, with permission to log work on the issues their time goes to. Jira's time tracking must be on.</li></ul>
+<ul><li>Check that your workspace uses the new Toggl (toggl.com), previously called Toggl 2.0 and Toggl Focus.</li><li>The Toggl admin who owns the key must be able to see the whole team's time in reports.</li><li>Each person needs a Jira account on your site and permission to log work on the relevant issues.</li></ul>
 <h2 id="1-connect-toggl">1. Connect Toggl</h2>
 <ol><li>In Toggl, open <strong>Settings → API key</strong> and copy the key. Use the key of a Toggl admin.</li><li>In Jira, go to <strong>Settings → Apps → EISOL Time Sync</strong>.</li><li>Paste the key under <strong>API key of a Toggl admin</strong> and select <strong>Connect</strong>. The app checks the key with Toggl and shows the workspace it belongs to.</li><li>Copying starts with the entries that start today (UTC). To start from an earlier day, enter it under <strong>Copy the entries that start on or after this day</strong> and select <strong>Save</strong>. The app reads at most the last 30 days again.</li></ol>
 <p>The app keeps the key in Forge's encrypted storage and never shows it again. Keys of the new Toggl can expire: when Toggl refuses the key, copying stops and the settings page asks for a new one. Select <strong>Paste a new key</strong> to replace it.</p>

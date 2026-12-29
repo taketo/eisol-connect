@@ -26,13 +26,18 @@
   </header>
   <main>
     <div class="intro">
-      <h1>Connect Jira Cloud to your team’s tools</h1>
+      <h1>Connect your team’s tools to Jira Cloud</h1>
       <p><strong>Free for Jira sites with up to 10 users.</strong> Larger sites can start a free trial.</p>
+      <nav class="jump" aria-label="Jump to an example">
+        <a href="#calendar-example">Google Calendar</a>
+        <a href="#field-example">HubSpot</a>
+        <a href="#time-example">Toggl</a>
+      </nav>
     </div>
     <div class="apps">
-      <article class="calendar" aria-labelledby="calendar">
-        <div class="art">
-          <svg aria-hidden="true" viewBox="0 0 300 128">
+      <article class="calendar" id="calendar-example" aria-labelledby="calendar">
+        <div class="demo" role="group" aria-label="Example for WEB-42 · Release">
+          <div class="sample"><svg aria-hidden="true" viewBox="0 0 300 128">
             <g transform="rotate(-8 116 64)">
               <rect class="paper" x="53" y="24" width="109" height="80" rx="10"/>
               <path d="M53 47h109M76 16v16M139 16v16"/>
@@ -44,21 +49,29 @@
             </g>
             <path d="m240 27 9-10m-3 20 14-2"/>
           </svg>
+            <div><span class="eyebrow">Example</span><strong>WEB-42 · Release</strong></div>
+          </div>
+          <input type="checkbox" id="try-calendar" aria-controls="result-calendar">
+          <label for="try-calendar">Move the due date to Friday</label>
+          <div class="result" id="result-calendar" aria-live="polite" aria-atomic="true">
+            <span class="eyebrow">Google Calendar</span>
+            <strong class="before">Wed 16 · Release</strong><strong class="after">Fri 18 · Release</strong>
+          </div>
         </div>
         <div class="details">
           <p class="name">EISOL Calendar Sync</p>
           <h2 id="calendar">Google Calendar</h2>
-          <p>Share Jira due dates as all-day events. You can also let calendar editors change due dates in Jira by moving events.</p>
-          <a class="market" aria-label="View Calendar Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/789117885/eisol-calendar-sync-for-jira-and-google-calendar?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_calendar_sync&amp;utm_vendorID=32790311">View on Marketplace <span aria-hidden="true">↗</span></a>
+          <p>Share due dates from several Jira projects on one calendar. Move a deadline in Jira and the event follows.</p>
+          <a class="market" aria-label="Try Calendar Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/789117885/eisol-calendar-sync-for-jira-and-google-calendar?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_calendar_sync&amp;utm_vendorID=32790311">Try on Marketplace <span aria-hidden="true">↗</span></a>
           <nav aria-label="Calendar Sync">
             <a href="google-calendar-jira/">Setup guide</a>
             <a href="google-calendar-jira/pricing/">Pricing</a>
           </nav>
         </div>
       </article>
-      <article class="field" aria-labelledby="field">
-        <div class="art">
-          <svg aria-hidden="true" viewBox="0 0 300 128">
+      <article class="field" id="field-example" aria-labelledby="field">
+        <div class="demo" role="group" aria-label="Example for Oak Studio · HubSpot deal">
+          <div class="sample"><svg aria-hidden="true" viewBox="0 0 300 128">
             <g transform="rotate(-7 93 61)">
               <rect class="paper" x="43" y="22" width="89" height="79" rx="10"/>
               <circle class="solid" cx="66" cy="44" r="7"/>
@@ -70,21 +83,29 @@
             </g>
             <path d="M116 15q37-16 64 1l-4-11m4 11-12 1M182 113q-33 16-64-1l4 11m-4-11 12-1"/>
           </svg>
+            <div><span class="eyebrow">Example</span><strong>Oak Studio · HubSpot deal</strong></div>
+          </div>
+          <input type="checkbox" id="try-field" aria-controls="result-field">
+          <label for="try-field">Mark the deal as won</label>
+          <div class="result" id="result-field" aria-live="polite" aria-atomic="true">
+            <span class="eyebrow">Jira onboarding</span>
+            <strong class="before">No issue yet</strong><strong class="after">ONB-24 · Oak Studio</strong>
+          </div>
         </div>
         <div class="details">
           <p class="name">EISOL Field Sync</p>
           <h2 id="field">HubSpot</h2>
-          <p>Turn tickets, deals or companies into Jira issues. Sync selected fields both ways so your support team can follow progress in HubSpot.</p>
-          <a class="market" aria-label="View Field Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/3104072990/eisol-field-sync-hubspot-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_field_sync&amp;utm_vendorID=32790311">View on Marketplace <span aria-hidden="true">↗</span></a>
+          <p>Create a Jira issue when a deal is won. Sales can follow onboarding in HubSpot. You can also sync tickets and companies.</p>
+          <a class="market" aria-label="Try Field Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/3104072990/eisol-field-sync-hubspot-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_field_sync&amp;utm_vendorID=32790311">Try on Marketplace <span aria-hidden="true">↗</span></a>
           <nav aria-label="Field Sync">
             <a href="hubspot-jira/">Setup guide</a>
             <a href="hubspot-jira/pricing/">Pricing</a>
           </nav>
         </div>
       </article>
-      <article class="time" aria-labelledby="time">
-        <div class="art">
-          <svg aria-hidden="true" viewBox="0 0 300 128">
+      <article class="time" id="time-example" aria-labelledby="time">
+        <div class="demo" role="group" aria-label="Example for DEMO-42 · Login test">
+          <div class="sample"><svg aria-hidden="true" viewBox="0 0 300 128">
             <g transform="rotate(7 190 65)">
               <rect class="paper" x="135" y="23" width="105" height="84" rx="10"/>
               <path d="M158 45h61m-61 19h61m-61 19h37"/>
@@ -96,12 +117,20 @@
             </g>
             <path d="M249 46h13m-6.5-6.5v13M38 88h11m-5.5-5.5v11"/>
           </svg>
+            <div><span class="eyebrow">Example</span><strong>DEMO-42 · Login test</strong></div>
+          </div>
+          <input type="checkbox" id="try-time" aria-controls="result-time">
+          <label for="try-time">Stop the Toggl timer</label>
+          <div class="result" id="result-time" aria-live="polite" aria-atomic="true">
+            <span class="eyebrow">Jira worklog</span>
+            <strong class="before">No time logged</strong><strong class="after">25 min · By you</strong>
+          </div>
         </div>
         <div class="details">
           <p class="name">EISOL Time Sync</p>
           <h2 id="time">Toggl</h2>
-          <p>Copy time into Jira worklogs under each person’s name. Requires the new Toggl with team report exports. Toggl Track is unsupported.</p>
-          <a class="market" aria-label="View Time Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/4160876293/eisol-time-sync-toggl-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_time_sync&amp;utm_vendorID=32790311">View on Marketplace <span aria-hidden="true">↗</span></a>
+          <p>Log time under your name using a Jira issue key. Requires the new Toggl with team report exports. Toggl Track is unsupported.</p>
+          <a class="market" aria-label="Try Time Sync on Atlassian Marketplace" href="https://marketplace.atlassian.com/apps/4160876293/eisol-time-sync-toggl-for-jira?utm_source=eisol&amp;utm_medium=referral&amp;utm_campaign=first_sync&amp;utm_content=home_time_sync&amp;utm_vendorID=32790311">Try on Marketplace <span aria-hidden="true">↗</span></a>
           <nav aria-label="Time Sync">
             <a href="toggl-jira/">Setup guide</a>
             <a href="toggl-jira/pricing/">Pricing</a>
@@ -109,6 +138,10 @@
         </div>
       </article>
     </div>
+    <details>
+      <summary>Need a Jira admin to install an app?</summary>
+      <p>Open the app on Atlassian Marketplace and share the link with your Jira admin. Include the project and one example you want to test. Your admin can review permissions and pricing before installing.</p>
+    </details>
   </main>
   <footer>
     <strong>EISOL LLC</strong>

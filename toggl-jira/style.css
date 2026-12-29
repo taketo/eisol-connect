@@ -24,9 +24,13 @@ footer { margin-top: 48px; padding-top: 16px; padding-bottom: 40px; border-top: 
 .intro h1 { margin: 0; max-width: 30ch; font-size: clamp(1.75rem, 5vw, 2.5rem); letter-spacing: -.03em; text-wrap: balance; }
 .intro h1 + p { color: var(--muted); font-size: 1.09rem; max-width: 65ch; }
 .intro p:last-child { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-.intro a:first-child { display: inline-block; padding: 11px 18px; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
-.intro a:first-child:hover { text-decoration: underline; }
-.intro a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+.intro a:first-child, main > p > a[href^="https://marketplace.atlassian.com/apps/"]:only-child {
+  display: inline-block; padding: 11px 18px; border-radius: 6px; background: var(--accent);
+  color: var(--bg); font-weight: 600; text-decoration: none; overflow-wrap: anywhere;
+}
+.intro a:first-child:hover, main > p > a[href^="https://marketplace.atlassian.com/apps/"]:hover { text-decoration: underline; }
+main a:focus-visible { outline: 3px solid var(--fg); outline-offset: 4px; }
+main { overflow-wrap: anywhere; }
 .example { background: var(--code); padding: 20px clamp(16px, 4vw, 28px); border-left: 4px solid var(--accent); border-radius: 4px; overflow-wrap: anywhere; }
 .example h2, .example ol { margin: 0; }
 .example ol { padding-left: 1.3em; }
